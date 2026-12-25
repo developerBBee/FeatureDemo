@@ -42,6 +42,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import javax.inject.Inject
 import jp.developer.bbee.featuredemo.image.ConversionFormat
 import jp.developer.bbee.featuredemo.image.ImageConverter
 import kotlinx.coroutines.CancellationException
@@ -53,10 +57,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import javax.inject.Inject
 
 data class SourceImageInfo(
     val displayName: String?,
@@ -159,28 +159,27 @@ class ImageConversionViewModel @Inject constructor(
         }
     }
 
-    private fun loadBitmap(uri: Uri): Bitmap =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            val source = ImageDecoder.createSource(context.contentResolver, uri)
-            ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
-                // getPixels でピクセルを読み出せるようソフトウェア割り当てにする
-                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-                decoder.setTargetSampleSize(
-                    sampleSizeFor(maxOf(info.size.width, info.size.height))
-                )
-            }
-        } else {
-            val boundsOptions = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            context.contentResolver.openInputStream(uri)?.use {
-                BitmapFactory.decodeStream(it, null, boundsOptions)
-            }
-            val decodeOptions = BitmapFactory.Options().apply {
-                inSampleSize = sampleSizeFor(maxOf(boundsOptions.outWidth, boundsOptions.outHeight))
-            }
-            context.contentResolver.openInputStream(uri)?.use {
-                BitmapFactory.decodeStream(it, null, decodeOptions)
-            } ?: throw IllegalStateException("画像を開けませんでした")
+    private fun loadBitmap(uri: Uri): Bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        val source = ImageDecoder.createSource(context.contentResolver, uri)
+        ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+            // getPixels でピクセルを読み出せるようソフトウェア割り当てにする
+            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+            decoder.setTargetSampleSize(
+                sampleSizeFor(maxOf(info.size.width, info.size.height)),
+            )
         }
+    } else {
+        val boundsOptions = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        context.contentResolver.openInputStream(uri)?.use {
+            BitmapFactory.decodeStream(it, null, boundsOptions)
+        }
+        val decodeOptions = BitmapFactory.Options().apply {
+            inSampleSize = sampleSizeFor(maxOf(boundsOptions.outWidth, boundsOptions.outHeight))
+        }
+        context.contentResolver.openInputStream(uri)?.use {
+            BitmapFactory.decodeStream(it, null, decodeOptions)
+        } ?: throw IllegalStateException("画像を開けませんでした")
+    }
 
     /** OOM を避けるため、長辺が [MAX_DIMENSION] 以下になる 2 のべき乗のサンプルサイズを返す。 */
     private fun sampleSizeFor(maxDimension: Int): Int {
@@ -217,11 +216,11 @@ fun ImageConversionScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     val pickImageLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.PickVisualMedia()
+        ActivityResultContracts.PickVisualMedia(),
     ) { uri -> uri?.let(viewModel::onImageSelected) }
 
     val createDocumentLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument(uiState.selectedFormat.mimeType)
+        ActivityResultContracts.CreateDocument(uiState.selectedFormat.mimeType),
     ) { uri -> uri?.let(viewModel::onSaveTargetSelected) }
 
     Column(
@@ -234,7 +233,7 @@ fun ImageConversionScreen(
         Button(
             onClick = {
                 pickImageLauncher.launch(
-                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
                 )
             },
             // 変換中に画像を選び直すと、プレビューと実際に保存される画像

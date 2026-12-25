@@ -20,7 +20,9 @@ object BmpEncoder {
     fun encode(pixels: IntArray, width: Int, height: Int): ByteArray {
         require(width > 0 && height > 0) { "width と height は正の値である必要があります" }
         // width * height は Int でオーバーフローし得るため Long で比較する
-        require(pixels.size.toLong() == width.toLong() * height) { "pixels のサイズが width * height と一致しません" }
+        require(pixels.size.toLong() == width.toLong() * height) {
+            "pixels のサイズが width * height と一致しません"
+        }
 
         // width * height の検証を通る入力でも 3 バイト/ピクセル換算で Int を超え得るため
         // サイズ計算は Long で行い、ByteBuffer で扱えない 2GB 超は明示的に弾く

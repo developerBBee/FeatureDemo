@@ -1,22 +1,19 @@
 package jp.developer.bbee.featuredemo.data.location
 
-import jp.developer.bbee.featuredemo.data.db.LocationPointDao
-import jp.developer.bbee.featuredemo.data.db.LocationPointEntity
-import kotlinx.coroutines.flow.Flow
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
+import jp.developer.bbee.featuredemo.data.db.LocationPointDao
+import jp.developer.bbee.featuredemo.data.db.LocationPointEntity
+import kotlinx.coroutines.flow.Flow
 
 @Singleton
-class LocationRepository @Inject constructor(
-    private val dao: LocationPointDao,
-) {
+class LocationRepository @Inject constructor(private val dao: LocationPointDao) {
     fun getAvailableDates(): Flow<List<String>> = dao.getAvailableDates()
 
-    fun getPointsForDate(date: String): Flow<List<LocationPointEntity>> =
-        dao.getPointsForDate(date)
+    fun getPointsForDate(date: String): Flow<List<LocationPointEntity>> = dao.getPointsForDate(date)
 
     suspend fun savePoint(
         latitude: Double,
@@ -30,7 +27,7 @@ class LocationRepository @Inject constructor(
                 longitude = longitude,
                 timestamp = timestamp,
                 date = date,
-            )
+            ),
         )
     }
 }

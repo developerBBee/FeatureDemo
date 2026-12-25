@@ -53,6 +53,7 @@ import com.google.maps.android.compose.rememberCameraPositionState
 import com.google.maps.android.compose.rememberMarkerState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 import jp.developer.bbee.featuredemo.data.db.LocationPointEntity
 import jp.developer.bbee.featuredemo.data.location.LocationRepository
 import jp.developer.bbee.featuredemo.service.LocationTrackingService
@@ -69,7 +70,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
@@ -84,15 +84,15 @@ class DailyRoutesMapViewModel @Inject constructor(
     val availableDates: StateFlow<List<String>> = locationRepository.getAvailableDates()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    private val _selectedDateIndex = MutableStateFlow(0)
+    private val selectedDateIndex = MutableStateFlow(0)
 
     private data class DateSelection(val dates: List<String>, val clampedIndex: Int)
 
-    // availableDates と _selectedDateIndex の combine はここ1箇所に集約し、
+    // availableDates と selectedDateIndex の combine はここ1箇所に集約し、
     // selectedDate / isOldestDate / isNewestDate はすべて同じ clamp 済みインデックスから導出する。
     // availableDates が縮んだ場合でも表示と前後ボタンの活性状態が食い違わない
     private val dateSelection: Flow<DateSelection> =
-        combine(availableDates, _selectedDateIndex) { dates, idx ->
+        combine(availableDates, selectedDateIndex) { dates, idx ->
             DateSelection(dates, idx.coerceIn(0, (dates.size - 1).coerceAtLeast(0)))
         }
 
@@ -119,12 +119,12 @@ class DailyRoutesMapViewModel @Inject constructor(
 
     fun selectOlderDate() {
         val max = (availableDates.value.size - 1).coerceAtLeast(0)
-        _selectedDateIndex.value = (_selectedDateIndex.value.coerceIn(0, max) + 1).coerceAtMost(max)
+        selectedDateIndex.value = (selectedDateIndex.value.coerceIn(0, max) + 1).coerceAtMost(max)
     }
 
     fun selectNewerDate() {
         val max = (availableDates.value.size - 1).coerceAtLeast(0)
-        _selectedDateIndex.value = (_selectedDateIndex.value.coerceIn(0, max) - 1).coerceAtLeast(0)
+        selectedDateIndex.value = (selectedDateIndex.value.coerceIn(0, max) - 1).coerceAtLeast(0)
     }
 }
 
@@ -152,7 +152,7 @@ fun DailyRoutesMapScreen(
     }
 
     val permissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()
+        ActivityResultContracts.RequestMultiplePermissions(),
     ) { permissions ->
         hasLocationPermission =
             permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
@@ -162,7 +162,7 @@ fun DailyRoutesMapScreen(
     // API 33+ では POST_NOTIFICATIONS 未許可だと記録中のフォアグラウンド通知が表示されない。
     // 拒否されてもサービス自体は起動できるため、結果に関わらず記録は開始する
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
+        ActivityResultContracts.RequestPermission(),
     ) {
         viewModel.startTracking()
     }
@@ -178,13 +178,14 @@ fun DailyRoutesMapScreen(
                 routePoints.forEach { include(LatLng(it.latitude, it.longitude)) }
             }.build()
             cameraPositionState.animate(
-                CameraUpdateFactory.newLatLngBounds(bounds, ROUTE_BOUNDS_PADDING_PX)
+                CameraUpdateFactory.newLatLngBounds(bounds, ROUTE_BOUNDS_PADDING_PX),
             )
         } else if (routePoints.size == 1) {
             cameraPositionState.animate(
                 CameraUpdateFactory.newLatLngZoom(
-                    LatLng(routePoints[0].latitude, routePoints[0].longitude), 16f
-                )
+                    LatLng(routePoints[0].latitude, routePoints[0].longitude),
+                    16f,
+                ),
             )
         }
     }
@@ -197,7 +198,7 @@ fun DailyRoutesMapScreen(
                         arrayOf(
                             Manifest.permission.ACCESS_FINE_LOCATION,
                             Manifest.permission.ACCESS_COARSE_LOCATION,
-                        )
+                        ),
                     )
                 },
                 onBack = onBack,
@@ -280,8 +281,11 @@ fun DailyRoutesMapScreen(
                             style = MaterialTheme.typography.titleSmall,
                         )
                         Text(
-                            text = if (availableDates.isEmpty()) "未記録"
-                                   else "${routePoints.size}地点 / ${availableDates.size}日分",
+                            text = if (availableDates.isEmpty()) {
+                                "未記録"
+                            } else {
+                                "${routePoints.size}地点 / ${availableDates.size}日分"
+                            },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -303,10 +307,11 @@ fun DailyRoutesMapScreen(
 
                         Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                             ContextCompat.checkSelfPermission(
-                                context, Manifest.permission.POST_NOTIFICATIONS
+                                context,
+                                Manifest.permission.POST_NOTIFICATIONS,
                             ) != PackageManager.PERMISSION_GRANTED ->
                             notificationPermissionLauncher.launch(
-                                Manifest.permission.POST_NOTIFICATIONS
+                                Manifest.permission.POST_NOTIFICATIONS,
                             )
 
                         else -> viewModel.startTracking()
@@ -315,10 +320,16 @@ fun DailyRoutesMapScreen(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(bottom = 32.dp),
-                containerColor = if (isTracking) MaterialTheme.colorScheme.errorContainer
-                                 else MaterialTheme.colorScheme.primaryContainer,
-                contentColor = if (isTracking) MaterialTheme.colorScheme.onErrorContainer
-                               else MaterialTheme.colorScheme.onPrimaryContainer,
+                containerColor = if (isTracking) {
+                    MaterialTheme.colorScheme.errorContainer
+                } else {
+                    MaterialTheme.colorScheme.primaryContainer
+                },
+                contentColor = if (isTracking) {
+                    MaterialTheme.colorScheme.onErrorContainer
+                } else {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                },
                 icon = {},
                 text = { Text(if (isTracking) "■ 記録停止" else "● 記録開始") },
             )
@@ -327,10 +338,7 @@ fun DailyRoutesMapScreen(
 }
 
 @Composable
-private fun PermissionRequestContent(
-    onRequestPermission: () -> Unit,
-    onBack: () -> Unit,
-) {
+private fun PermissionRequestContent(onRequestPermission: () -> Unit, onBack: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -366,5 +374,5 @@ private const val ROUTE_BOUNDS_PADDING_PX = 120
 private fun hasLocationPermission(context: Context): Boolean =
     ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) ==
         PackageManager.PERMISSION_GRANTED ||
-    ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
+        ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
         PackageManager.PERMISSION_GRANTED

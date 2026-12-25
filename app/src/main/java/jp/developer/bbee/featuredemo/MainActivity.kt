@@ -20,33 +20,33 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 import jp.developer.bbee.featuredemo.debug.DebugFeature
 import jp.developer.bbee.featuredemo.navigation.AuthenticatedRoute
+import jp.developer.bbee.featuredemo.navigation.BarcodeScannerRoute
 import jp.developer.bbee.featuredemo.navigation.BiometricAuthRoute
+import jp.developer.bbee.featuredemo.navigation.DailyRoutesMapRoute
 import jp.developer.bbee.featuredemo.navigation.DebugRoute
 import jp.developer.bbee.featuredemo.navigation.DetailRoute
-import jp.developer.bbee.featuredemo.navigation.HomeRoute
-import jp.developer.bbee.featuredemo.navigation.BarcodeScannerRoute
-import jp.developer.bbee.featuredemo.navigation.IntentLauncherRoute
 import jp.developer.bbee.featuredemo.navigation.FaceDetectionRoute
-import jp.developer.bbee.featuredemo.navigation.DailyRoutesMapRoute
+import jp.developer.bbee.featuredemo.navigation.HomeRoute
 import jp.developer.bbee.featuredemo.navigation.ImageConversionRoute
+import jp.developer.bbee.featuredemo.navigation.IntentLauncherRoute
 import jp.developer.bbee.featuredemo.navigation.NotificationRoute
 import jp.developer.bbee.featuredemo.navigation.TextScannerRoute
 import jp.developer.bbee.featuredemo.notification.NotificationHelper
-import jp.developer.bbee.featuredemo.ui.dailyroutesmap.DailyRoutesMapScreen
 import jp.developer.bbee.featuredemo.ui.authenticated.AuthenticatedScreen
 import jp.developer.bbee.featuredemo.ui.barcodescanner.BarcodeScannerScreen
 import jp.developer.bbee.featuredemo.ui.biometric.BiometricAuthScreen
+import jp.developer.bbee.featuredemo.ui.dailyroutesmap.DailyRoutesMapScreen
 import jp.developer.bbee.featuredemo.ui.detail.DetailScreen
-import jp.developer.bbee.featuredemo.ui.home.HomeScreen
-import jp.developer.bbee.featuredemo.ui.intentlauncher.IntentLauncherScreen
 import jp.developer.bbee.featuredemo.ui.facedetection.FaceDetectionScreen
+import jp.developer.bbee.featuredemo.ui.home.HomeScreen
 import jp.developer.bbee.featuredemo.ui.imageconversion.ImageConversionScreen
+import jp.developer.bbee.featuredemo.ui.intentlauncher.IntentLauncherScreen
 import jp.developer.bbee.featuredemo.ui.notification.NotificationDemoScreen
 import jp.developer.bbee.featuredemo.ui.textscanner.TextScannerScreen
 import jp.developer.bbee.featuredemo.ui.theme.FeatureDemoTheme
-import javax.inject.Inject
 
 // BiometricPrompt(androidx.biometric 安定版)が FragmentActivity を要求するため
 // ComponentActivity ではなく FragmentActivity を継承する

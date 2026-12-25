@@ -1,10 +1,10 @@
 package jp.developer.bbee.featuredemo.notification
 
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * 通知のアクション(選択肢)で更新されるステータス。
@@ -19,8 +19,7 @@ enum class TaskStatus(val label: String) {
     ;
 
     companion object {
-        fun fromName(name: String?): TaskStatus =
-            entries.firstOrNull { it.name == name } ?: PENDING
+        fun fromName(name: String?): TaskStatus = entries.firstOrNull { it.name == name } ?: PENDING
     }
 }
 

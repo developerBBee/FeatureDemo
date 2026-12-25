@@ -54,16 +54,13 @@ import com.google.mlkit.vision.text.Text as MlKitText
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-data class DetectedTextLine(
-    val text: String,
-    val bounds: Rect?,
-)
+data class DetectedTextLine(val text: String, val bounds: Rect?)
 
 @HiltViewModel
 class TextScannerViewModel @Inject constructor() : ViewModel() {
@@ -108,11 +105,11 @@ fun TextScannerScreen(
     var hasCameraPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-                PackageManager.PERMISSION_GRANTED
+                PackageManager.PERMISSION_GRANTED,
         )
     }
     val permissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
+        ActivityResultContracts.RequestPermission(),
     ) { granted -> hasCameraPermission = granted }
 
     LaunchedEffect(Unit) {
@@ -140,10 +137,7 @@ fun TextScannerScreen(
 }
 
 @Composable
-private fun TextScannerContent(
-    viewModel: TextScannerViewModel,
-    modifier: Modifier = Modifier,
-) {
+private fun TextScannerContent(viewModel: TextScannerViewModel, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val textLines by viewModel.textLines.collectAsStateWithLifecycle()
@@ -153,7 +147,9 @@ private fun TextScannerContent(
 
     // 既定のオプションはラテン文字(英数字)向け。日本語等を読み取る場合は
     // 対応するオプション(例: JapaneseTextRecognizerOptions)に切り替える
-    val textRecognizer = remember { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
+    val textRecognizer = remember {
+        TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    }
     val cameraController = remember {
         LifecycleCameraController(context).apply {
             setImageAnalysisAnalyzer(
@@ -200,7 +196,7 @@ private fun TextScannerContent(
             onCopyClick = {
                 coroutineScope.launch {
                     clipboard.setClipEntry(
-                        ClipEntry(ClipData.newPlainText("recognized_text", recognizedText))
+                        ClipEntry(ClipData.newPlainText("recognized_text", recognizedText)),
                     )
                 }
             },
@@ -209,10 +205,7 @@ private fun TextScannerContent(
 }
 
 @Composable
-private fun TextOverlay(
-    textLines: List<DetectedTextLine>,
-    modifier: Modifier = Modifier,
-) {
+private fun TextOverlay(textLines: List<DetectedTextLine>, modifier: Modifier = Modifier) {
     Canvas(modifier = modifier.fillMaxSize()) {
         textLines.forEach { line ->
             val rect = line.bounds ?: return@forEach

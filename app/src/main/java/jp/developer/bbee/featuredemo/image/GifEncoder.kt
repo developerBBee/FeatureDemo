@@ -23,7 +23,9 @@ object GifEncoder {
         require(width > 0 && height > 0) { "width と height は正の値である必要があります" }
         require(width <= 0xFFFF && height <= 0xFFFF) { "GIF の最大サイズ (65535px) を超えています" }
         // width * height は Int でオーバーフローし得るため Long で比較する
-        require(pixels.size.toLong() == width.toLong() * height) { "pixels のサイズが width * height と一致しません" }
+        require(pixels.size.toLong() == width.toLong() * height) {
+            "pixels のサイズが width * height と一致しません"
+        }
 
         val out = ByteArrayOutputStream(pixels.size / 2 + 1024)
 

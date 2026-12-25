@@ -19,9 +19,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import jp.developer.bbee.featuredemo.navigation.DetailRoute
 
 @HiltViewModel(assistedFactory = DetailViewModel.Factory::class)
-class DetailViewModel @AssistedInject constructor(
-    @Assisted val route: DetailRoute,
-) : ViewModel() {
+class DetailViewModel @AssistedInject constructor(@Assisted val route: DetailRoute) : ViewModel() {
 
     @AssistedFactory
     interface Factory {
@@ -38,7 +36,7 @@ fun DetailScreen(
     // NavEntry ごとの ViewModelStoreOwner を提供するため、route インスタンスごとに
     // 固有の ViewModel が生成され、エントリーがバックスタックから除去されると破棄される
     viewModel: DetailViewModel = hiltViewModel<DetailViewModel, DetailViewModel.Factory>(
-        creationCallback = { factory -> factory.create(route) }
+        creationCallback = { factory -> factory.create(route) },
     ),
 ) {
     Column(

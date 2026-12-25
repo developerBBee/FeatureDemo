@@ -2,89 +2,8 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ArgumentListWrapping:DailyRoutesMapScreen.kt:16f</ID>
-    <ID>ArgumentListWrapping:DailyRoutesMapScreen.kt:Manifest</ID>
-    <ID>ArgumentListWrapping:IntentLauncherScreen.kt:"</ID>
-    <ID>ArgumentListWrapping:IntentLauncherScreen.kt:)</ID>
-    <ID>ArgumentListWrapping:IntentLauncherScreen.kt:Intent</ID>
-    <ID>ArgumentListWrapping:IntentLauncherScreen.kt:listOf</ID>
-    <ID>BackingPropertyNaming:ArrowBack.kt:_arrowBack</ID>
-    <ID>BackingPropertyNaming:ArrowForward.kt:_arrow_forward</ID>
-    <ID>BackingPropertyNaming:DailyRoutesMapScreen.kt:DailyRoutesMapViewModel$_selectedDateIndex</ID>
-    <ID>BlankLineBetweenWhenConditions:ImageConverter.kt:ImageConverter$ </ID>
-    <ID>BlankLineBetweenWhenConditions:Theme.kt: </ID>
-    <ID>BlockCommentInitialStarAlignment:Theme.kt:/* Other default colors to override background = Color(0xFFFFFBFE), surface = Color(0xFFFFFBFE), onPrimary = Color.White, onSecondary = Color.White, onTertiary = Color.White, onBackground = Color(0xFF1C1B1F), onSurface = Color(0xFF1C1B1F), */</ID>
-    <ID>BlockCommentInitialStarAlignment:Type.kt:/* Other default text styles to override titleLarge = TextStyle( fontFamily = FontFamily.Default, fontWeight = FontWeight.Normal, fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = 0.sp ), labelSmall = TextStyle( fontFamily = FontFamily.Default, fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 16.sp, letterSpacing = 0.5.sp ) */</ID>
-    <ID>ClassSignature:BarcodeScannerScreen.kt:DetectedBarcode$ </ID>
-    <ID>ClassSignature:BarcodeScannerScreen.kt:DetectedBarcode$val</ID>
-    <ID>ClassSignature:DetailScreen.kt:DetailViewModel$ </ID>
-    <ID>ClassSignature:DetailScreen.kt:DetailViewModel$@</ID>
-    <ID>ClassSignature:LocationRepository.kt:LocationRepository$ </ID>
-    <ID>ClassSignature:LocationRepository.kt:LocationRepository$private</ID>
-    <ID>ClassSignature:TextScannerScreen.kt:DetectedTextLine$ </ID>
-    <ID>ClassSignature:TextScannerScreen.kt:DetectedTextLine$val</ID>
     <ID>CyclomaticComplexMethod:DailyRoutesMapScreen.kt:@Composable fun DailyRoutesMapScreen</ID>
     <ID>CyclomaticComplexMethod:GifEncoderTest.kt:GifEncoderTest$private fun lzwDecode: List&lt;Int&gt;</ID>
-    <ID>FinalNewline:Color.kt:)</ID>
-    <ID>FinalNewline:ExampleUnitTest.kt:ExampleUnitTest$}</ID>
-    <ID>FinalNewline:Theme.kt:}</ID>
-    <ID>FinalNewline:Type.kt:)</ID>
-    <ID>FunctionLiteral:BmpEncoder.kt:BmpEncoder${</ID>
-    <ID>FunctionLiteral:BmpEncoder.kt:BmpEncoder$}</ID>
-    <ID>FunctionLiteral:GifEncoder.kt:GifEncoder${</ID>
-    <ID>FunctionLiteral:GifEncoder.kt:GifEncoder$}</ID>
-    <ID>FunctionLiteral:TextScannerScreen.kt:{</ID>
-    <ID>FunctionLiteral:TextScannerScreen.kt:}</ID>
-    <ID>FunctionSignature:BiometricAuthScreen.kt:&lt;no name provided&gt;$)</ID>
-    <ID>FunctionSignature:BiometricAuthScreen.kt:&lt;no name provided&gt;$result</ID>
-    <ID>FunctionSignature:BmpEncoderTest.kt:BmpEncoderTest$ </ID>
-    <ID>FunctionSignature:BmpEncoderTest.kt:BmpEncoderTest$)</ID>
-    <ID>FunctionSignature:BmpEncoderTest.kt:BmpEncoderTest$bytes</ID>
-    <ID>FunctionSignature:BmpEncoderTest.kt:BmpEncoderTest$expectedB</ID>
-    <ID>FunctionSignature:BmpEncoderTest.kt:BmpEncoderTest$expectedG</ID>
-    <ID>FunctionSignature:BmpEncoderTest.kt:BmpEncoderTest$expectedR</ID>
-    <ID>FunctionSignature:BmpEncoderTest.kt:BmpEncoderTest$offset</ID>
-    <ID>FunctionSignature:DailyRoutesMapScreen.kt: </ID>
-    <ID>FunctionSignature:DailyRoutesMapScreen.kt:onBack</ID>
-    <ID>FunctionSignature:DailyRoutesMapScreen.kt:onRequestPermission</ID>
-    <ID>FunctionSignature:FaceDetectionScreen.kt: </ID>
-    <ID>FunctionSignature:FaceDetectionScreen.kt:faces</ID>
-    <ID>FunctionSignature:FaceDetectionScreen.kt:modifier</ID>
-    <ID>FunctionSignature:GifEncoderTest.kt:GifEncoderTest$ </ID>
-    <ID>FunctionSignature:ImageConversionScreen.kt:ImageConversionViewModel$ </ID>
-    <ID>FunctionSignature:IntentLauncherScreen.kt: </ID>
-    <ID>FunctionSignature:LocationRepository.kt:LocationRepository$ </ID>
-    <ID>FunctionSignature:NotificationDemoScreen.kt: </ID>
-    <ID>FunctionSignature:NotificationDemoScreen.kt:modifier</ID>
-    <ID>FunctionSignature:NotificationDemoScreen.kt:onReset</ID>
-    <ID>FunctionSignature:NotificationDemoScreen.kt:status</ID>
-    <ID>FunctionSignature:NotificationStatusRepository.kt:TaskStatus.Companion$ </ID>
-    <ID>FunctionSignature:TextScannerScreen.kt: </ID>
-    <ID>FunctionSignature:TextScannerScreen.kt:modifier</ID>
-    <ID>FunctionSignature:TextScannerScreen.kt:textLines</ID>
-    <ID>FunctionSignature:TextScannerScreen.kt:viewModel</ID>
-    <ID>ImportOrdering:AppSettingsDataStore.kt:import</ID>
-    <ID>ImportOrdering:BarcodeScannerScreen.kt:import</ID>
-    <ID>ImportOrdering:BiometricAuthScreen.kt:import</ID>
-    <ID>ImportOrdering:DailyRoutesMapScreen.kt:import</ID>
-    <ID>ImportOrdering:DataStoreModule.kt:import</ID>
-    <ID>ImportOrdering:EncoderImageIoTest.kt:import</ID>
-    <ID>ImportOrdering:ExampleUnitTest.kt:import</ID>
-    <ID>ImportOrdering:FaceDetectionScreen.kt:import</ID>
-    <ID>ImportOrdering:FeatureDemoApplication.kt:import</ID>
-    <ID>ImportOrdering:GifEncoderTest.kt:import</ID>
-    <ID>ImportOrdering:HomeScreen.kt:import</ID>
-    <ID>ImportOrdering:ImageConversionScreen.kt:import</ID>
-    <ID>ImportOrdering:IntentLauncherScreen.kt:import</ID>
-    <ID>ImportOrdering:LocationRepository.kt:import</ID>
-    <ID>ImportOrdering:LocationTrackingService.kt:import</ID>
-    <ID>ImportOrdering:MainActivity.kt:import</ID>
-    <ID>ImportOrdering:NotificationDemoScreen.kt:import</ID>
-    <ID>ImportOrdering:NotificationStatusRepository.kt:import</ID>
-    <ID>ImportOrdering:TextScannerScreen.kt:import</ID>
-    <ID>ImportOrdering:TrackingStateHolder.kt:import</ID>
-    <ID>Indentation:BiometricAuthScreen.kt:BiometricAuthViewModel$ </ID>
-    <ID>Indentation:DailyRoutesMapScreen.kt: </ID>
     <ID>LoopWithTooManyJumpStatements:GifEncoderTest.kt:GifEncoderTest$while</ID>
     <ID>MagicNumber:BarcodeScannerScreen.kt:0xFF82B1FF</ID>
     <ID>MagicNumber:BmpEncoder.kt:BmpEncoder$0xFF</ID>
@@ -118,47 +37,6 @@
     <ID>MatchingDeclarationName:HomeScreen.kt:HomeViewModel : ViewModel</ID>
     <ID>MatchingDeclarationName:IntentLauncherScreen.kt:IntentLauncherViewModel : ViewModel</ID>
     <ID>MatchingDeclarationName:NotificationDemoScreen.kt:NotificationDemoViewModel : ViewModel</ID>
-    <ID>MaxLineLength:BiometricAuthScreen.kt:&lt;no name provided&gt;$override</ID>
-    <ID>MaxLineLength:BmpEncoder.kt:BmpEncoder$require(pixels.size.toLong() == width.toLong() * height) { "pixels のサイズが width * height と一致しません" }</ID>
-    <ID>MaxLineLength:BmpEncoderTest.kt:BmpEncoderTest$private</ID>
-    <ID>MaxLineLength:GifEncoder.kt:GifEncoder$require(pixels.size.toLong() == width.toLong() * height) { "pixels のサイズが width * height と一致しません" }</ID>
-    <ID>MaxLineLength:IntentLauncherScreen.kt:putExtra(Intent.EXTRA_TEXT, listOf(subject, body).filter { it.isNotBlank() }.joinToString("\n"))</ID>
-    <ID>MaxLineLength:TextScannerScreen.kt:val textRecognizer = remember { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }</ID>
-    <ID>MaximumLineLength:BiometricAuthScreen.kt:&lt;no name provided&gt;$ </ID>
-    <ID>MaximumLineLength:BmpEncoder.kt:BmpEncoder$pixels のサイズが width * height と一致しません</ID>
-    <ID>MaximumLineLength:BmpEncoderTest.kt:BmpEncoderTest$ </ID>
-    <ID>MaximumLineLength:GifEncoder.kt:GifEncoder$pixels のサイズが width * height と一致しません</ID>
-    <ID>MaximumLineLength:IntentLauncherScreen.kt:\n</ID>
-    <ID>MaximumLineLength:TextScannerScreen.kt: </ID>
-    <ID>MultiLineIfElse:DailyRoutesMapScreen.kt:"</ID>
-    <ID>MultiLineIfElse:DailyRoutesMapScreen.kt:MaterialTheme</ID>
-    <ID>NewLineAtEndOfFile:Color.kt:jp.developer.bbee.featuredemo.ui.theme.Color.kt</ID>
-    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt:jp.developer.bbee.featuredemo.ExampleUnitTest.kt</ID>
-    <ID>NewLineAtEndOfFile:Theme.kt:jp.developer.bbee.featuredemo.ui.theme.Theme.kt</ID>
-    <ID>NewLineAtEndOfFile:Type.kt:jp.developer.bbee.featuredemo.ui.theme.Type.kt</ID>
-    <ID>NoWildcardImports:ExampleUnitTest.kt:import</ID>
-    <ID>ParameterListWrapping:BiometricAuthScreen.kt:&lt;no name provided&gt;$)</ID>
-    <ID>ParameterListWrapping:BiometricAuthScreen.kt:&lt;no name provided&gt;$result</ID>
-    <ID>PropertyWrapping:TextScannerScreen.kt: </ID>
-    <ID>SpacingBetweenDeclarationsWithAnnotations:LocationTrackingService.kt:LocationTrackingService$ </ID>
-    <ID>StringTemplate:FaceDetectionScreen.kt:% 右目: </ID>
-    <ID>StringTemplate:FaceDetectionScreen.kt:左目: </ID>
     <ID>TooGenericExceptionCaught:LocationTrackingService.kt:LocationTrackingService$e: Exception</ID>
-    <ID>TrailingCommaOnCallSite:BarcodeScannerScreen.kt: </ID>
-    <ID>TrailingCommaOnCallSite:BiometricAuthScreen.kt: </ID>
-    <ID>TrailingCommaOnCallSite:DailyRoutesMapScreen.kt: </ID>
-    <ID>TrailingCommaOnCallSite:DetailScreen.kt: </ID>
-    <ID>TrailingCommaOnCallSite:FaceDetectionScreen.kt: </ID>
-    <ID>TrailingCommaOnCallSite:ImageConversionScreen.kt: </ID>
-    <ID>TrailingCommaOnCallSite:ImageConversionScreen.kt:ImageConversionViewModel$ </ID>
-    <ID>TrailingCommaOnCallSite:IntentLauncherScreen.kt: </ID>
-    <ID>TrailingCommaOnCallSite:LocationRepository.kt:LocationRepository$ </ID>
-    <ID>TrailingCommaOnCallSite:LocationTrackingService.kt:LocationTrackingService$ </ID>
-    <ID>TrailingCommaOnCallSite:NotificationDemoScreen.kt: </ID>
-    <ID>TrailingCommaOnCallSite:TextScannerScreen.kt: </ID>
-    <ID>TrailingCommaOnCallSite:Theme.kt: </ID>
-    <ID>TrailingCommaOnCallSite:Type.kt: </ID>
-    <ID>TrailingCommaOnDeclarationSite:Theme.kt: </ID>
-    <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
   </CurrentIssues>
 </SmellBaseline>

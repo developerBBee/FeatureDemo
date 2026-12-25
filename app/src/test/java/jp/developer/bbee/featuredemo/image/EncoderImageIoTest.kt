@@ -1,11 +1,11 @@
 package jp.developer.bbee.featuredemo.image
 
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Test
 import java.awt.image.BufferedImage
 import java.io.ByteArrayInputStream
 import javax.imageio.ImageIO
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Test
 
 /**
  * 自前エンコーダーの出力を JDK 標準の ImageIO デコーダーで読み込み、

@@ -31,12 +31,12 @@ import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
 class IntentLauncherViewModel @Inject constructor(
@@ -102,7 +102,7 @@ fun IntentLauncherScreen(
     val message by viewModel.message.collectAsStateWithLifecycle()
 
     val saveFileLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument("text/plain")
+        ActivityResultContracts.CreateDocument("text/plain"),
     ) { uri -> viewModel.saveToFile(uri) }
 
     fun startActivitySafely(intent: Intent) {
@@ -170,26 +170,27 @@ fun IntentLauncherScreen(
 }
 
 // mailto: スキームの ACTION_SENDTO を使い、メール作成画面を持つアプリのみを対象にする
-private fun emailIntent(title: String, body: String): Intent =
-    Intent(Intent.ACTION_SENDTO).apply {
-        data = "mailto:".toUri()
-        putExtra(Intent.EXTRA_SUBJECT, title)
-        putExtra(Intent.EXTRA_TEXT, body)
-    }
+private fun emailIntent(title: String, body: String): Intent = Intent(Intent.ACTION_SENDTO).apply {
+    data = "mailto:".toUri()
+    putExtra(Intent.EXTRA_SUBJECT, title)
+    putExtra(Intent.EXTRA_TEXT, body)
+}
 
 // SMS には件名の概念がないため、タイトルと本文を連結して本文として渡す
-private fun smsIntent(title: String, body: String): Intent =
-    Intent(Intent.ACTION_SENDTO).apply {
-        data = "smsto:".toUri()
-        putExtra("sms_body", listOf(title, body).filter { it.isNotBlank() }.joinToString("\n"))
-    }
+private fun smsIntent(title: String, body: String): Intent = Intent(Intent.ACTION_SENDTO).apply {
+    data = "smsto:".toUri()
+    putExtra("sms_body", listOf(title, body).filter { it.isNotBlank() }.joinToString("\n"))
+}
 
 // ACTION_SEND でテキストを受け取れるアプリ一覧をシステムチューザーで表示する
 private fun textShareIntent(subject: String, body: String): Intent {
     val sendIntent = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         // LINE 等 EXTRA_TEXT のみ参照するアプリ向けに件名と本文を結合して渡す
-        putExtra(Intent.EXTRA_TEXT, listOf(subject, body).filter { it.isNotBlank() }.joinToString("\n"))
+        putExtra(
+            Intent.EXTRA_TEXT,
+            listOf(subject, body).filter { it.isNotBlank() }.joinToString("\n"),
+        )
         // メールアプリ向けに件名は EXTRA_SUBJECT にも渡す
         if (subject.isNotBlank()) putExtra(Intent.EXTRA_SUBJECT, subject)
     }
