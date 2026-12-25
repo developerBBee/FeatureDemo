@@ -1,0 +1,58 @@
+# detekt 設定 (buildUponDefaultConfig = true)
+#
+# detekt のデフォルト設定をベースに、ここに書いた差分だけを上書きする。
+# 全ルールとデフォルト値を確認したい場合は `./gradlew detektGenerateConfig` で
+# 一時的に生成して参照すること (このファイルは上書きされるので注意)。
+
+config:
+  validation: true
+  warningsAsErrors: false
+
+complexity:
+  LongMethod:
+    # Compose の画面関数は宣言的 UI のため長くなりやすい
+    ignoreAnnotated: ['Composable']
+  LongParameterList:
+    # Composable は modifier やコールバックなど、デフォルト値付き引数が多い
+    ignoreDefaultParameters: true
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    ignorePrivate: true
+    ignoreAnnotatedFunctions: ['Preview']
+
+naming:
+  FunctionNaming:
+    # Composable 関数は PascalCase で命名する
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    # Compose の Color 定義 (例: val Purple80 = Color(...)) を許容する
+    constantPattern: '[A-Z][_A-Za-z0-9]*'
+
+style:
+  MagicNumber:
+    # Preview や Color/dp 指定などの UI 定数は対象外にする
+    ignoreAnnotated: ['Preview']
+    excludes:
+      - '**/test/**'
+      - '**/androidTest/**'
+      - '**/*.kts'
+      - '**/ui/theme/**'
+  UnusedPrivateFunction:
+    # @Preview 関数は IDE からのみ参照される
+    ignoreAnnotated: ['Preview']
+  MaxLineLength:
+    # ktlint 側の MaximumLineLength と揃える
+    maxLineLength: 100
+
+# detekt-formatting (detekt 2.x では ktlint wrapper / ルールセット ID は `ktlint`)
+ktlint:
+  active: true
+  # Android 公式の Kotlin スタイルガイドに準拠 (行長 100)
+  code_style: 'android_studio'
+  indentStyle: 'space'
+  autoCorrect: true
+  # 既存コードに合わせて末尾カンマを必須にする (差分が 1 行で済み、レビューしやすい)
+  TrailingCommaOnCallSite:
+    useTrailingCommaOnCallSite: true
+  TrailingCommaOnDeclarationSite:
+    useTrailingCommaOnDeclarationSite: true

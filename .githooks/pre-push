@@ -1,0 +1,26 @@
+#!/bin/sh
+# push 前に detekt (静的解析 + ktlint フォーマットチェック) を実行し、
+# 指摘が 1 件でもあれば push を中止する。
+#
+# 有効化: git config core.hooksPath .githooks
+#         (./gradlew installGitHooks でも可。ビルド時にも自動で設定される)
+
+repo_root="$(git rev-parse --show-toplevel)" || exit 1
+cd "$repo_root" || exit 1
+
+# detekt は push 対象のコミットではなく作業ツリーを解析するため、未コミットの変更があると
+# 結果がずれる。中止はせず警告だけ出す。
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+    echo "pre-push: warning: 未コミットの変更があります。detekt は作業ツリーの内容を解析します。" >&2
+fi
+
+echo "pre-push: ./gradlew detekt を実行しています..."
+if ! ./gradlew detekt --quiet; then
+    cat >&2 <<'MSG'
+
+pre-push: detekt の指摘があるため push を中止しました。
+  - フォーマット系の指摘は ./gradlew detekt --auto-correct で自動修正できます。
+  - 修正後にコミットしてから、もう一度 push してください。
+MSG
+    exit 1
+fi
