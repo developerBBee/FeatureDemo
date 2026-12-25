@@ -8,7 +8,7 @@ FeatureDemo is an Android app written in Kotlin using Jetpack Compose, with Navi
 screen navigation and Hilt for dependency injection.
 
 - Package: `jp.developer.bbee.featuredemo`
-- Min SDK 24, target/compile SDK 36
+- Min SDK 28, target/compile SDK 36
 - Kotlin 2.2.10, AGP 9.1.1 (built-in Kotlin — no `org.jetbrains.kotlin.android` plugin), Compose BOM 2026.02.01
 - Navigation 3 (`androidx.navigation3`), Hilt (KSP), kotlinx-serialization
 - Dependency versions are managed centrally in `gradle/libs.versions.toml` (version catalog) —
