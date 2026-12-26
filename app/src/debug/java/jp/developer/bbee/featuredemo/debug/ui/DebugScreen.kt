@@ -29,11 +29,11 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import jp.developer.bbee.featuredemo.debug.DebugNotificationService
-import jp.developer.bbee.featuredemo.ui.icons.arrowBack
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import jp.developer.bbee.featuredemo.debug.DebugNotificationService
+import jp.developer.bbee.featuredemo.ui.icons.arrowBack
 
 /**
  * デバッグビルド専用の確認画面。
@@ -107,7 +107,9 @@ fun DebugScreen(
             item(key = "database_header") {
                 SectionHeader(
                     title = "Database",
-                    subtitle = uiState.databaseName?.let { "$it (version ${uiState.databaseVersion})" },
+                    subtitle = uiState.databaseName?.let {
+                        "$it (version ${uiState.databaseVersion})"
+                    },
                 )
             }
             if (uiState.tables.isEmpty() && !uiState.isLoading) {
@@ -231,10 +233,7 @@ private fun TableCard(dump: TableDump) {
 }
 
 @Composable
-private fun MonospaceText(
-    text: String,
-    color: Color = MaterialTheme.colorScheme.onSurface,
-) {
+private fun MonospaceText(text: String, color: Color = MaterialTheme.colorScheme.onSurface) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
