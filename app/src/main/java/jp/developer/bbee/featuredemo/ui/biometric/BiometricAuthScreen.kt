@@ -1,6 +1,5 @@
 package jp.developer.bbee.featuredemo.ui.biometric
 
-import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings

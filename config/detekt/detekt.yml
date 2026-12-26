@@ -29,6 +29,9 @@ naming:
     constantPattern: '[A-Z][_A-Za-z0-9]*'
 
 style:
+  AbstractClassCanBeInterface:
+    # Hilt の @Binds モジュールは abstract class で書くのが慣例
+    ignoreAnnotated: ['Module']
   MagicNumber:
     # Preview や Color/dp 指定などの UI 定数は対象外にする
     ignoreAnnotated: ['Preview']

@@ -14,9 +14,9 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import jp.developer.bbee.featuredemo.debug.ui.DebugScreen as DebugScreenContent
 import javax.inject.Inject
 import javax.inject.Singleton
+import jp.developer.bbee.featuredemo.debug.ui.DebugScreen as DebugScreenContent
 
 /**
  * デバッグビルド用の [DebugFeature]。
@@ -38,7 +38,7 @@ class DebugFeatureImpl @Inject constructor() : DebugFeature {
         // API 33 以降は POST_NOTIFICATIONS がないと常駐通知が表示されない。
         // 拒否されてもサービス自体は起動しておく(権限付与後の再起動で表示される)
         val permissionLauncher = rememberLauncherForActivityResult(
-            ActivityResultContracts.RequestPermission()
+            ActivityResultContracts.RequestPermission(),
         ) {
             DebugNotificationService.start(context)
         }

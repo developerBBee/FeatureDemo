@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.sqlite.db.SupportSQLiteDatabase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import jp.developer.bbee.featuredemo.data.db.AppDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,7 +16,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
 
 /** DataStore 1 ファイル分のダンプ */
 data class DataStoreDump(
@@ -78,19 +78,18 @@ class DebugViewModel @Inject constructor(
         }
     }
 
-    private suspend fun readDataStores(): List<DataStoreDump> =
-        preferenceDataStores.entries
-            .sortedBy { it.key }
-            .map { (name, store) ->
-                runCatching {
-                    val entries = store.data.first().asMap()
-                        .map { (key, value) -> PreferenceEntry(key.name, formatValue(value)) }
-                        .sortedBy { it.key }
-                    DataStoreDump(name = name, entries = entries)
-                }.getOrElse { e ->
-                    DataStoreDump(name = name, entries = emptyList(), error = e.toString())
-                }
+    private suspend fun readDataStores(): List<DataStoreDump> = preferenceDataStores.entries
+        .sortedBy { it.key }
+        .map { (name, store) ->
+            runCatching {
+                val entries = store.data.first().asMap()
+                    .map { (key, value) -> PreferenceEntry(key.name, formatValue(value)) }
+                    .sortedBy { it.key }
+                DataStoreDump(name = name, entries = entries)
+            }.getOrElse { e ->
+                DataStoreDump(name = name, entries = emptyList(), error = e.toString())
             }
+        }
 
     private fun formatValue(value: Any?): String = when (value) {
         null -> "null"
@@ -108,23 +107,22 @@ class DebugViewModel @Inject constructor(
         )
     }
 
-    private fun tableNames(db: SupportSQLiteDatabase): List<String> =
-        db.query(
-            """
+    private fun tableNames(db: SupportSQLiteDatabase): List<String> = db.query(
+        """
             SELECT name FROM sqlite_master
             WHERE type = 'table'
               AND name NOT LIKE 'sqlite_%'
               AND name NOT LIKE 'android_metadata'
               AND name NOT LIKE 'room_master_table'
             ORDER BY name
-            """.trimIndent()
-        ).use { cursor ->
-            buildList {
-                while (cursor.moveToNext()) {
-                    add(cursor.getString(0))
-                }
+        """.trimIndent(),
+    ).use { cursor ->
+        buildList {
+            while (cursor.moveToNext()) {
+                add(cursor.getString(0))
             }
         }
+    }
 
     private fun dumpTable(db: SupportSQLiteDatabase, table: String): TableDump {
         // table 名は sqlite_master から取得した実在のテーブル名のみ

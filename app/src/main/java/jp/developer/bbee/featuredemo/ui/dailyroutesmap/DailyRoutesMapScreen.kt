@@ -75,8 +75,8 @@ import kotlinx.coroutines.flow.stateIn
 @HiltViewModel
 class DailyRoutesMapViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val locationRepository: LocationRepository,
-    private val trackingStateHolder: TrackingStateHolder,
+    locationRepository: LocationRepository,
+    trackingStateHolder: TrackingStateHolder,
 ) : ViewModel() {
 
     val isTracking: StateFlow<Boolean> = trackingStateHolder.isTracking
