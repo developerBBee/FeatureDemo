@@ -37,6 +37,9 @@
     <ID>MatchingDeclarationName:HomeScreen.kt:HomeViewModel : ViewModel</ID>
     <ID>MatchingDeclarationName:IntentLauncherScreen.kt:IntentLauncherViewModel : ViewModel</ID>
     <ID>MatchingDeclarationName:NotificationDemoScreen.kt:NotificationDemoViewModel : ViewModel</ID>
+    <ID>ReturnCount:DebugScreen.kt:private fun formatEpochMillisOrNull: String?</ID>
+    <ID>TooGenericExceptionCaught:DebugNotificationService.kt:DebugNotificationService$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DebugNotificationService.kt:DebugNotificationService.Companion$e: Exception</ID>
     <ID>TooGenericExceptionCaught:LocationTrackingService.kt:LocationTrackingService$e: Exception</ID>
   </CurrentIssues>
 </SmellBaseline>

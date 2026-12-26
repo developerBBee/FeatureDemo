@@ -72,8 +72,17 @@ screen navigation and Hilt for dependency injection.
 - `buildUponDefaultConfig = true`: `config/detekt/detekt.yml` holds only overrides of the default
   config (Compose-friendly naming/length rules, `android_studio` code style, trailing commas
   required). Don't replace it with the full generated config.
-- Existing violations are recorded in `app/detekt-baseline.xml`; new code must pass without
-  adding entries. Remove entries as the corresponding code gets fixed.
+- Two modes of tasks:
+  - `detekt` — light mode (no type resolution), fast. Sources are set explicitly in
+    `app/build.gradle.kts` (`main`, `debug`, `release`, `test`, `androidTest`); add new source
+    set directories there. This is what the pre-push hook runs.
+  - `detektMain` / `detektTest` — full mode with type resolution, per build variant
+    (`detektDebug`, `detektRelease`, `detektDebugUnitTest`, `detektDebugAndroidTest`, …).
+    Catches extra issues such as `InjectDispatcher`, `UnsafeCallOnNullableType`, `UnusedImport`.
+- Existing violations are recorded in baselines: `app/detekt-baseline.xml` for `detekt`, and
+  `app/detekt-baseline-<variant>.xml` (`debug`, `release`, `debugUnitTest`) for the
+  type-resolution tasks. New code must pass without adding entries. Remove entries as the
+  corresponding code gets fixed. Formatting issues are never baselined — fix them.
 - **Rule: `./gradlew detekt` must report zero issues before pushing.** This is enforced by the
   versioned `.githooks/pre-push` hook. The root `installGitHooks` task (run automatically by
   `:app:preBuild`) sets `git config core.hooksPath .githooks`, so the hook is active after the
@@ -106,8 +115,11 @@ Run all commands from the project root using the Gradle wrapper.
 # detekt のフォーマット系指摘を自動修正
 ./gradlew detekt --auto-correct
 
-# detekt ベースライン (既存の指摘) を再生成
-./gradlew detektBaseline
+# detekt (型解決あり。より多くのルールが動く。本番コード / テストコード)
+./gradlew detektMain detektTest
+
+# detekt ベースライン (既存の指摘) を再生成 (型解決なし / 型解決あり)
+./gradlew detektBaseline detektBaselineMain detektBaselineTest
 
 # Install debug build on a connected device/emulator
 ./gradlew installDebug

@@ -97,6 +97,16 @@ android {
 detekt {
     // デフォルト設定をベースに、config/detekt/detekt.yml の差分だけを上書きする
     buildUponDefaultConfig.set(true)
+    // 型解決なしの detekt タスク (pre-push で実行) の対象。デフォルトでは main / test だけなので、
+    // ビルドタイプ別ソースセットと androidTest も含める
+    source.setFrom(
+        "src/main/java",
+        "src/main/kotlin",
+        "src/debug/java",
+        "src/release/java",
+        "src/test/java",
+        "src/androidTest/java",
+    )
     config.setFrom(rootProject.files("config/detekt/detekt.yml"))
     // 既存の指摘はベースラインに記録し、新規コードの違反だけを検出する
     baseline.set(file("detekt-baseline.xml"))

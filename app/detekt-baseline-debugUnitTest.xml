@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:GifEncoderTest.kt:GifEncoderTest$private fun lzwDecode: List&lt;Int&gt;</ID>
+    <ID>DoubleMutabilityForCollection:GifEncoderTest.kt:GifEncoderTest$var dict = ArrayList&lt;IntArray&gt;()</ID>
+    <ID>ImplicitDefaultLocale:EncoderImageIoTest.kt:EncoderImageIoTest$"ピクセル不一致 at ($x,$y): expected=%08X actual=%08X" .format(expectedColor, actualColor)</ID>
+    <ID>LoopWithTooManyJumpStatements:GifEncoderTest.kt:GifEncoderTest$while</ID>
+    <ID>UseCheckOrError:GifEncoderTest.kt:GifEncoderTest$throw IllegalStateException("不正な LZW コード: $code")</ID>
+  </CurrentIssues>
+</SmellBaseline>
