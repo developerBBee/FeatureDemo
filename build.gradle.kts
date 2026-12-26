@@ -13,6 +13,8 @@ val installGitHooks by tasks.registering(Exec::class) {
     group = "git hooks"
     description = "Configures git to use the hooks in .githooks/ (pre-push runs detekt)."
     val gitDir = layout.projectDirectory.dir(".git").asFile
-    onlyIf { gitDir.exists() }
+    // CI ではフック不要 (GitHub Actions などは環境変数 CI=true を設定する)
+    val isCi = providers.environmentVariable("CI").isPresent
+    onlyIf { gitDir.exists() && !isCi }
     commandLine("git", "config", "core.hooksPath", ".githooks")
 }
