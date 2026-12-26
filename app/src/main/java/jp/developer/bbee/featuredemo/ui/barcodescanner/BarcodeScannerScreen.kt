@@ -54,16 +54,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import javax.inject.Inject
 
-data class DetectedBarcode(
-    val text: String,
-    val url: String?,
-    val bounds: Rect?,
-)
+data class DetectedBarcode(val text: String, val url: String?, val bounds: Rect?)
 
 @HiltViewModel
 class BarcodeScannerViewModel @Inject constructor() : ViewModel() {
@@ -107,11 +103,11 @@ fun BarcodeScannerScreen(
     var hasCameraPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-                PackageManager.PERMISSION_GRANTED
+                PackageManager.PERMISSION_GRANTED,
         )
     }
     val permissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
+        ActivityResultContracts.RequestPermission(),
     ) { granted -> hasCameraPermission = granted }
 
     LaunchedEffect(Unit) {
@@ -222,7 +218,7 @@ private fun BarcodeOverlay(
                     .then(
                         barcode.url?.let { url ->
                             Modifier.clickable { onUrlClick(url) }
-                        } ?: Modifier
+                        } ?: Modifier,
                     )
                     .padding(horizontal = 8.dp, vertical = 4.dp),
             )

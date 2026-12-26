@@ -1,9 +1,9 @@
 package jp.developer.bbee.featuredemo.image
 
+import java.io.ByteArrayOutputStream
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.ByteArrayOutputStream
 
 class GifEncoderTest {
 
@@ -80,8 +80,7 @@ class GifEncoderTest {
         assertEquals(0xFFFF0000.toInt(), decoded[0])
     }
 
-    private fun argb(r: Int, g: Int, b: Int): Int =
-        (0xFF shl 24) or (r shl 16) or (g shl 8) or b
+    private fun argb(r: Int, g: Int, b: Int): Int = (0xFF shl 24) or (r shl 16) or (g shl 8) or b
 
     /** エンコーダーと同じ R3・G3・B2 減色を適用した期待色。 */
     private fun expectedQuantized(color: Int): Int {

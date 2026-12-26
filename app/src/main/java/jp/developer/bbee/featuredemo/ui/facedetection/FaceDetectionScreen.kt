@@ -49,10 +49,10 @@ import com.google.mlkit.vision.face.Face
 import com.google.mlkit.vision.face.FaceDetection
 import com.google.mlkit.vision.face.FaceDetectorOptions
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import javax.inject.Inject
 
 data class DetectedFace(
     val bounds: Rect,
@@ -104,11 +104,11 @@ fun FaceDetectionScreen(
     var hasCameraPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-                PackageManager.PERMISSION_GRANTED
+                PackageManager.PERMISSION_GRANTED,
         )
     }
     val permissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
+        ActivityResultContracts.RequestPermission(),
     ) { granted -> hasCameraPermission = granted }
 
     LaunchedEffect(Unit) {
@@ -197,10 +197,7 @@ private fun FaceDetectionContent(
 }
 
 @Composable
-private fun FaceOverlay(
-    faces: List<DetectedFace>,
-    modifier: Modifier = Modifier,
-) {
+private fun FaceOverlay(faces: List<DetectedFace>, modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxSize()) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             faces.forEach { face ->
@@ -221,7 +218,7 @@ private fun FaceOverlay(
                 val leftEye = face.leftEyeOpenProbability?.let { (it * 100).toInt() }
                 val rightEye = face.rightEyeOpenProbability?.let { (it * 100).toInt() }
                 if (leftEye != null && rightEye != null) {
-                    add("左目: ${leftEye}% 右目: ${rightEye}%")
+                    add("左目: $leftEye% 右目: $rightEye%")
                 }
             }
             if (labelLines.isNotEmpty()) {
@@ -245,10 +242,7 @@ private fun FaceOverlay(
 }
 
 @Composable
-private fun FaceInfoPanel(
-    faces: List<DetectedFace>,
-    modifier: Modifier = Modifier,
-) {
+private fun FaceInfoPanel(faces: List<DetectedFace>, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()

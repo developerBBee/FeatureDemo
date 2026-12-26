@@ -34,11 +34,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 import jp.developer.bbee.featuredemo.notification.NotificationHelper
 import jp.developer.bbee.featuredemo.notification.NotificationStatusRepository
 import jp.developer.bbee.featuredemo.notification.TaskStatus
 import kotlinx.coroutines.flow.StateFlow
-import javax.inject.Inject
 
 @HiltViewModel
 class NotificationDemoViewModel @Inject constructor(
@@ -74,7 +74,7 @@ fun NotificationDemoScreen(
         mutableStateOf(hasNotificationPermission(context))
     }
     val permissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
+        ActivityResultContracts.RequestPermission(),
     ) { granted -> hasPermission = granted }
 
     // 権限が未取得なら通知を出そうとする操作に先立って要求する
@@ -134,11 +134,7 @@ fun NotificationDemoScreen(
 }
 
 @Composable
-private fun StatusCard(
-    status: TaskStatus,
-    onReset: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+private fun StatusCard(status: TaskStatus, onReset: () -> Unit, modifier: Modifier = Modifier) {
     Card(modifier = modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier

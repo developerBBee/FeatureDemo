@@ -12,10 +12,10 @@ import androidx.compose.ui.unit.dp
 @Suppress("CheckReturnValue")
 val arrowForward: ImageVector
     get() {
-        if (_arrow_forward != null) {
-            return _arrow_forward!!
+        if (arrowForwardCache != null) {
+            return arrowForwardCache!!
         }
-        _arrow_forward =
+        arrowForwardCache =
             ImageVector.Builder(
                 name = "arrow_forward",
                 defaultWidth = 24.dp,
@@ -49,8 +49,7 @@ val arrowForward: ImageVector
                     }
                 }
                 .build()
-        return _arrow_forward!!
+        return arrowForwardCache!!
     }
 
-@Suppress("ObjectPropertyName")
-private var _arrow_forward: ImageVector? = null
+private var arrowForwardCache: ImageVector? = null

@@ -12,10 +12,10 @@ import androidx.compose.ui.unit.dp
 @Suppress("CheckReturnValue")
 val arrowBack: ImageVector
     get() {
-        if (_arrowBack != null) {
-            return _arrowBack!!
+        if (arrowBackCache != null) {
+            return arrowBackCache!!
         }
-        _arrowBack =
+        arrowBackCache =
             ImageVector.Builder(
                 name = "arrow_back",
                 defaultWidth = 24.dp,
@@ -49,8 +49,7 @@ val arrowBack: ImageVector
                     }
                 }
                 .build()
-        return _arrowBack!!
+        return arrowBackCache!!
     }
 
-@Suppress("ObjectPropertyName")
-private var _arrowBack: ImageVector? = null
+private var arrowBackCache: ImageVector? = null

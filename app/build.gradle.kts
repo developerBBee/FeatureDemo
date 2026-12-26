@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
+    alias(libs.plugins.detekt)
 }
 
 val localProps = Properties()
@@ -93,7 +94,22 @@ android {
     }
 }
 
+detekt {
+    // デフォルト設定をベースに、config/detekt/detekt.yml の差分だけを上書きする
+    buildUponDefaultConfig.set(true)
+    config.setFrom(rootProject.files("config/detekt/detekt.yml"))
+    // 既存の指摘はベースラインに記録し、新規コードの違反だけを検出する
+    baseline.set(file("detekt-baseline.xml"))
+    parallel.set(true)
+}
+
+// ビルド時に Git フック (.githooks/) を自動で有効化する
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("installGitHooks"))
+}
+
 dependencies {
+    detektPlugins(libs.detekt.rules.ktlint.wrapper)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)

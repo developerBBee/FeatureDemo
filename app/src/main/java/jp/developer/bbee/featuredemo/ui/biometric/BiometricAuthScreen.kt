@@ -35,10 +35,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import javax.inject.Inject
 
 @HiltViewModel
 class BiometricAuthViewModel @Inject constructor() : ViewModel() {
@@ -51,7 +51,7 @@ class BiometricAuthViewModel @Inject constructor() : ViewModel() {
             BiometricPrompt.ERROR_NEGATIVE_BUTTON,
             BiometricPrompt.ERROR_USER_CANCELED,
             BiometricPrompt.ERROR_CANCELED,
-                -> "認証がキャンセルされました"
+            -> "認証がキャンセルされました"
 
             else -> "認証エラー($errorCode): $errString"
         }
@@ -83,7 +83,9 @@ fun BiometricAuthScreen(
             activity,
             ContextCompat.getMainExecutor(context),
             object : BiometricPrompt.AuthenticationCallback() {
-                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                override fun onAuthenticationSucceeded(
+                    result: BiometricPrompt.AuthenticationResult,
+                ) {
                     currentOnAuthenticated()
                 }
 
@@ -109,7 +111,7 @@ fun BiometricAuthScreen(
 
     // 生体情報の登録画面から戻ってきたら利用可否を再判定する
     val enrollLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
+        ActivityResultContracts.StartActivityForResult(),
     ) {
         authStatus = BiometricManager.from(context).canAuthenticate(BIOMETRIC_STRONG)
     }

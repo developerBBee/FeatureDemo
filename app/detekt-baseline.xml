@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:DailyRoutesMapScreen.kt:@Composable fun DailyRoutesMapScreen</ID>
+    <ID>CyclomaticComplexMethod:GifEncoderTest.kt:GifEncoderTest$private fun lzwDecode: List&lt;Int&gt;</ID>
+    <ID>LoopWithTooManyJumpStatements:GifEncoderTest.kt:GifEncoderTest$while</ID>
+    <ID>MagicNumber:BarcodeScannerScreen.kt:0xFF82B1FF</ID>
+    <ID>MagicNumber:BmpEncoder.kt:BmpEncoder$0xFF</ID>
+    <ID>MagicNumber:BmpEncoder.kt:BmpEncoder$16</ID>
+    <ID>MagicNumber:BmpEncoder.kt:BmpEncoder$24</ID>
+    <ID>MagicNumber:BmpEncoder.kt:BmpEncoder$8</ID>
+    <ID>MagicNumber:DailyRoutesMapScreen.kt:16f</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder$0x2C</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder$0x3</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder$0x3B</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder$0x7</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder$0xF7</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder$0xFF</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder$0xFFFF</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder$255</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder$256</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder$3</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder$5</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder$6</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder$7</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder$8</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder.BitWriter$0xFF</ID>
+    <ID>MagicNumber:GifEncoder.kt:GifEncoder.BitWriter$8</ID>
+    <ID>MagicNumber:ImageConversionScreen.kt:ImageConversionViewModel$10</ID>
+    <ID>MagicNumber:ImageConversionScreen.kt:ImageConversionViewModel$20</ID>
+    <ID>MagicNumber:ImageConverter.kt:ImageConverter$100</ID>
+    <ID>MatchingDeclarationName:AuthenticatedScreen.kt:AuthenticatedViewModel : ViewModel</ID>
+    <ID>MatchingDeclarationName:BiometricAuthScreen.kt:BiometricAuthViewModel : ViewModel</ID>
+    <ID>MatchingDeclarationName:DailyRoutesMapScreen.kt:DailyRoutesMapViewModel : ViewModel</ID>
+    <ID>MatchingDeclarationName:DetailScreen.kt:DetailViewModel : ViewModel</ID>
+    <ID>MatchingDeclarationName:HomeScreen.kt:HomeViewModel : ViewModel</ID>
+    <ID>MatchingDeclarationName:IntentLauncherScreen.kt:IntentLauncherViewModel : ViewModel</ID>
+    <ID>MatchingDeclarationName:NotificationDemoScreen.kt:NotificationDemoViewModel : ViewModel</ID>
+    <ID>TooGenericExceptionCaught:LocationTrackingService.kt:LocationTrackingService$e: Exception</ID>
+  </CurrentIssues>
+</SmellBaseline>

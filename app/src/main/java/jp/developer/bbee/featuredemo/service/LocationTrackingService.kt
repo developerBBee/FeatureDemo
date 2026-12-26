@@ -18,18 +18,19 @@ import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 import jp.developer.bbee.featuredemo.data.location.LocationRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class LocationTrackingService : Service() {
 
     @Inject lateinit var locationRepository: LocationRepository
+
     @Inject lateinit var trackingStateHolder: TrackingStateHolder
 
     private lateinit var fusedLocationClient: FusedLocationProviderClient
@@ -98,7 +99,7 @@ class LocationTrackingService : Service() {
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             manager.createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, "位置情報記録", NotificationManager.IMPORTANCE_LOW)
+                NotificationChannel(CHANNEL_ID, "位置情報記録", NotificationManager.IMPORTANCE_LOW),
             )
         }
         val contentIntent = packageManager.getLaunchIntentForPackage(packageName)?.let {

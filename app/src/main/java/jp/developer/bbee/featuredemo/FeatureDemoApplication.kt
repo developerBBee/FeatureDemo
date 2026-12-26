@@ -3,14 +3,14 @@ package jp.developer.bbee.featuredemo
 import android.app.Application
 import android.util.Log
 import dagger.hilt.android.HiltAndroidApp
+import java.io.IOException
+import javax.inject.Inject
 import jp.developer.bbee.featuredemo.data.datastore.AppSettingsDataStore
 import jp.developer.bbee.featuredemo.notification.NotificationHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import java.io.IOException
-import javax.inject.Inject
 
 @HiltAndroidApp
 class FeatureDemoApplication : Application() {

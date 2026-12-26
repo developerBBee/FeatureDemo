@@ -24,10 +24,12 @@ object ImageConverter {
         val bitmap = source.asSoftwareArgb8888()
         return when (format) {
             ConversionFormat.PNG -> compress(bitmap, Bitmap.CompressFormat.PNG, 100)
+
             ConversionFormat.JPEG ->
                 compress(bitmap.flattenAlphaToWhite(), Bitmap.CompressFormat.JPEG, DEFAULT_QUALITY)
 
             ConversionFormat.WEBP -> compressWebp(bitmap)
+
             ConversionFormat.GIF -> {
                 val flattened = bitmap.flattenAlphaToWhite()
                 GifEncoder.encode(flattened.toPixels(), flattened.width, flattened.height)

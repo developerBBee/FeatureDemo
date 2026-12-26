@@ -65,6 +65,21 @@ screen navigation and Hilt for dependency injection.
 - `AppSettingsDataStore` (launch count / last launch time, written from
   `FeatureDemoApplication`) is the current store.
 
+## Static analysis (detekt)
+
+- detekt 2.x (`dev.detekt` plugin) is applied to `:app`. The ktlint wrapper (formerly
+  `detekt-formatting`, now `dev.detekt:detekt-rules-ktlint-wrapper`) is added via `detektPlugins`.
+- `buildUponDefaultConfig = true`: `config/detekt/detekt.yml` holds only overrides of the default
+  config (Compose-friendly naming/length rules, `android_studio` code style, trailing commas
+  required). Don't replace it with the full generated config.
+- Existing violations are recorded in `app/detekt-baseline.xml`; new code must pass without
+  adding entries. Remove entries as the corresponding code gets fixed.
+- **Rule: `./gradlew detekt` must report zero issues before pushing.** This is enforced by the
+  versioned `.githooks/pre-push` hook. The root `installGitHooks` task (run automatically by
+  `:app:preBuild`) sets `git config core.hooksPath .githooks`, so the hook is active after the
+  first build. Do not bypass it with `git push --no-verify`; fix the issues (formatting ones via
+  `./gradlew detekt --auto-correct`) and commit instead.
+
 ## Common commands
 
 Run all commands from the project root using the Gradle wrapper.
@@ -84,6 +99,15 @@ Run all commands from the project root using the Gradle wrapper.
 
 # Lint
 ./gradlew lint
+
+# detekt (静的解析 + ktlint wrapper によるフォーマットチェック。check タスクにも含まれる)
+./gradlew detekt
+
+# detekt のフォーマット系指摘を自動修正
+./gradlew detekt --auto-correct
+
+# detekt ベースライン (既存の指摘) を再生成
+./gradlew detektBaseline
 
 # Install debug build on a connected device/emulator
 ./gradlew installDebug
