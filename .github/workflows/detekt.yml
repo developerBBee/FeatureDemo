@@ -1,0 +1,44 @@
+name: detekt
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: detekt-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  detekt:
+    name: detekt
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      # gradle/gradle-daemon-jvm.properties の toolchainVersion (21) に合わせる
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Gradle のキャッシュとラッパー検証。キャッシュの書き込みは main への push のときだけ行う
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      # 型解決ありの detekt (本番コード / テストコード)。指摘が 1 件でもあれば失敗する
+      - name: Run detekt (type resolution)
+        run: ./gradlew detektMain detektTest --continue
+
+      - name: Upload detekt reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: detekt-reports
+          path: app/build/reports/detekt/
+          if-no-files-found: ignore

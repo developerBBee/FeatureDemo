@@ -86,8 +86,13 @@ screen navigation and Hilt for dependency injection.
 - **Rule: `./gradlew detekt` must report zero issues before pushing.** This is enforced by the
   versioned `.githooks/pre-push` hook. The root `installGitHooks` task (run automatically by
   `:app:preBuild`) sets `git config core.hooksPath .githooks`, so the hook is active after the
-  first build. Do not bypass it with `git push --no-verify`; fix the issues (formatting ones via
-  `./gradlew detekt --auto-correct`) and commit instead.
+  first build (skipped when the `CI` environment variable is set). Do not bypass it with
+  `git push --no-verify`; fix the issues (formatting ones via `./gradlew detekt --auto-correct`)
+  and commit instead.
+- CI (`.github/workflows/detekt.yml`, job `detekt`) runs the type-resolution tasks
+  `./gradlew detektMain detektTest` on every pull request and on pushes to `main`. Run them
+  locally before opening a PR if you touched code that type-aware rules may flag. On failure the
+  HTML/SARIF reports are uploaded as the `detekt-reports` artifact.
 
 ## Common commands
 
